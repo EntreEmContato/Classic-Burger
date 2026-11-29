@@ -62,8 +62,6 @@
       z-index: 0;
     }
 
-    /* DECORAÇÕES */
-
     .decoration {
       position: fixed;
       width: 340px;
@@ -121,8 +119,6 @@
       }
     }
 
-    /* TEXTOS LATERAIS DE FUNDO */
-
     .vertical-text {
       position: fixed;
       top: 50%;
@@ -148,8 +144,6 @@
       transform: translateY(-50%) rotate(180deg);
     }
 
-    /* CONTEÚDO PRINCIPAL */
-
     .container {
       position: relative;
       z-index: 1;
@@ -171,8 +165,6 @@
         transform: translateY(0);
       }
     }
-
-    /* PERFIL */
 
     .profile {
       display: flex;
@@ -259,8 +251,6 @@
       opacity: .35;
     }
 
-    /* TÍTULOS */
-
     .section-title {
       display: flex;
       align-items: center;
@@ -284,8 +274,6 @@
       flex: 1;
       background: linear-gradient(to right, rgba(255,201,40,.5), transparent);
     }
-
-    /* BOTÕES */
 
     .links {
       display: flex;
@@ -326,25 +314,11 @@
       }
     }
 
-    .link-button:nth-child(1) {
-      animation-delay: .15s;
-    }
-
-    .link-button:nth-child(2) {
-      animation-delay: .25s;
-    }
-
-    .link-button:nth-child(3) {
-      animation-delay: .35s;
-    }
-
-    .link-button:nth-child(4) {
-      animation-delay: .45s;
-    }
-
-    .link-button:nth-child(5) {
-      animation-delay: .55s;
-    }
+    .link-button:nth-child(1) { animation-delay: .15s; }
+    .link-button:nth-child(2) { animation-delay: .25s; }
+    .link-button:nth-child(3) { animation-delay: .35s; }
+    .link-button:nth-child(4) { animation-delay: .45s; }
+    .link-button:nth-child(5) { animation-delay: .55s; }
 
     .link-button:hover {
       transform: translateY(-3px);
@@ -410,8 +384,6 @@
       transform: translate(3px, -2px);
     }
 
-    /* BOTÃO PRINCIPAL */
-
     .link-button.primary {
       min-height: 88px;
       padding: 15px 18px;
@@ -440,13 +412,8 @@
     }
 
     @keyframes buttonShine {
-      0%, 65% {
-        left: -120%;
-      }
-
-      85%, 100% {
-        left: 150%;
-      }
+      0%, 65% { left: -120%; }
+      85%, 100% { left: 150%; }
     }
 
     .link-button.primary:hover {
@@ -475,8 +442,6 @@
     .link-button.primary .link-arrow {
       color: #29200d;
     }
-
-    /* BOTÃO CONHEÇA NOSSO ESPAÇO EM DESTAQUE */
 
     .link-button.space-button {
       border: 1px solid rgba(255,201,40,.55);
@@ -516,8 +481,6 @@
         inset 0 0 20px rgba(255,201,40,.04);
     }
 
-    /* INFORMAÇÕES */
-
     .info-section {
       margin-top: 30px;
     }
@@ -550,8 +513,6 @@
     .address strong {
       color: var(--white);
     }
-
-    /* REDES SOCIAIS */
 
     .social-title {
       margin: 27px 0 13px;
@@ -592,8 +553,6 @@
       box-shadow: 0 5px 18px rgba(255,201,40,.2);
     }
 
-    /* FRASE FINAL */
-
     .closing-message {
       margin-top: 35px;
       text-align: center;
@@ -612,8 +571,6 @@
       text-transform: uppercase;
       text-shadow: 0 0 20px rgba(255,201,40,.15);
     }
-
-    /* RODAPÉ */
 
     footer {
       margin-top: 35px;
@@ -636,8 +593,6 @@
       text-decoration: underline;
     }
 
-    /* MODAL DO VÍDEO */
-
     .video-modal {
       position: fixed;
       inset: 0;
@@ -656,13 +611,8 @@
     }
 
     @keyframes modalFade {
-      from {
-        opacity: 0;
-      }
-
-      to {
-        opacity: 1;
-      }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .video-container {
@@ -720,8 +670,6 @@
       background: var(--yellow-light);
     }
 
-    /* RESPONSIVIDADE */
-
     @media (max-width: 600px) {
       .container {
         padding: 35px 20px 25px;
@@ -749,8 +697,6 @@
       }
     }
 
-    /* REDUÇÃO DE MOVIMENTO */
-
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -766,8 +712,6 @@
 
 <body>
 
-  <!-- DECORAÇÕES -->
-
   <div class="decoration one"></div>
   <div class="decoration two"></div>
 
@@ -779,13 +723,11 @@
 
   <main class="container">
 
-    <!-- PERFIL -->
-
     <section class="profile">
 
       <div class="profile-image-wrapper">
         <img
-          src="./assents/Perfil.png"
+          src="./assents/perfil classic.png"
           alt="Classic Burger"
           class="profile-image"
         >
@@ -803,8 +745,6 @@
 
     </section>
 
-    <!-- LINKS -->
-
     <section>
 
       <h2 class="section-title">
@@ -813,8 +753,6 @@
       </h2>
 
       <div class="links">
-
-        <!-- CARDÁPIO / PEDIDOS -->
 
         <a
           href="https://pedido.takeat.app/classicburger?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAadvFoe_bVNVcfX4E0K-x3-U83QXsyqwp7tNlTWu3QiMlrFNuWLTfkVEPqOCnQ_aem_dKwD8EpYHGTr4NpRyESpNg"
@@ -834,8 +772,6 @@
           <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
         </a>
 
-        <!-- WHATSAPP -->
-
         <a
           href="https://wa.me/5588994530906"
           target="_blank"
@@ -853,8 +789,6 @@
 
           <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
         </a>
-
-        <!-- LOCALIZAÇÃO -->
 
         <a
           href="https://www.google.com/maps/search/?api=1&query=Av.%20S%C3%A3o%20Vicente%20de%20Paulo%2C%20314%2C%20Centro%2C%20Ararend%C3%A1%2C%20CE"
@@ -874,8 +808,6 @@
           <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
         </a>
 
-        <!-- INSTAGRAM -->
-
         <a
           href="https://www.instagram.com/classicburgerr/"
           target="_blank"
@@ -893,8 +825,6 @@
 
           <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
         </a>
-
-        <!-- CONHEÇA O ESPAÇO -->
 
         <a
           href="#"
@@ -918,16 +848,12 @@
 
     </section>
 
-    <!-- INFORMAÇÕES -->
-
     <section class="info-section">
 
       <h2 class="section-title">
         <i class="fa-solid fa-circle-info"></i>
         Informações
       </h2>
-
-      <!-- ENDEREÇO -->
 
       <div class="address">
         <i class="fa-solid fa-location-dot"></i>
@@ -939,8 +865,6 @@
         </span>
       </div>
 
-      <!-- HORÁRIO DE FUNCIONAMENTO -->
-
       <div class="address" style="margin-top: 10px;">
         <i class="fa-regular fa-clock"></i>
 
@@ -949,8 +873,6 @@
           Todos os dias — 18h às 00h
         </span>
       </div>
-
-      <!-- REDES SOCIAIS -->
 
       <p class="social-title">
         Acompanhe também
@@ -992,14 +914,10 @@
 
     </section>
 
-    <!-- FRASE FINAL -->
-
     <div class="closing-message">
       Bateu a fome?<br>
       <span>Vem pro Classic!</span>
     </div>
-
-    <!-- RODAPÉ -->
 
     <footer>
       Cartão digital desenvolvido por
@@ -1017,8 +935,6 @@
     </footer>
 
   </main>
-
-  <!-- MODAL DO VÍDEO -->
 
   <div
     class="video-modal"
