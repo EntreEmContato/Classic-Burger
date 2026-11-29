@@ -1,0 +1,1123 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Classic Burger — Hamburgueria & Pizzaria. Faça seu pedido!">
+
+  <title>Classic Burger | Hamburgueria & Pizzaria</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --yellow: #ffc928;
+      --yellow-light: #ffdc68;
+      --black: #080808;
+      --white: #ffffff;
+      --gray: #a5a5a5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(255, 201, 40, .13), transparent 35%),
+        radial-gradient(ellipse at 90% 80%, rgba(255, 201, 40, .09), transparent 35%),
+        #080808;
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .09;
+      background-image:
+        linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+      z-index: 0;
+    }
+
+    /* DECORAÇÕES */
+
+    .decoration {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border: 1px solid rgba(255, 201, 40, .13);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .decoration.one {
+      top: -190px;
+      right: -130px;
+    }
+
+    .decoration.two {
+      bottom: -210px;
+      left: -170px;
+      width: 420px;
+      height: 420px;
+    }
+
+    .glow {
+      position: fixed;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 201, 40, .07);
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: glowFloat 9s ease-in-out infinite alternate;
+    }
+
+    .glow.one {
+      top: 30%;
+      left: -100px;
+    }
+
+    .glow.two {
+      bottom: 10%;
+      right: -100px;
+      animation-delay: -4s;
+    }
+
+    @keyframes glowFloat {
+      from {
+        transform: translateY(-25px);
+        opacity: .5;
+      }
+
+      to {
+        transform: translateY(35px);
+        opacity: 1;
+      }
+    }
+
+    /* TEXTOS LATERAIS DE FUNDO */
+
+    .vertical-text {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(100px, 14vw, 190px);
+      font-weight: 900;
+      letter-spacing: 5px;
+      color: rgba(255, 201, 40, .20);
+      writing-mode: vertical-rl;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      text-shadow: 0 0 35px rgba(255, 201, 40, .12);
+    }
+
+    .vertical-text.left {
+      left: -35px;
+    }
+
+    .vertical-text.right {
+      right: -35px;
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 42px 24px 28px;
+      animation: pageEnter .9s ease both;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* PERFIL */
+
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile-image-wrapper {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--yellow-light), #d99b00, var(--yellow));
+      box-shadow:
+        0 0 22px rgba(255, 201, 40, .25),
+        0 0 55px rgba(255, 201, 40, .10);
+      margin-bottom: 20px;
+      animation: profileGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes profileGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 22px rgba(255, 201, 40, .25),
+          0 0 55px rgba(255, 201, 40, .10);
+      }
+
+      50% {
+        box-shadow:
+          0 0 30px rgba(255, 201, 40, .42),
+          0 0 70px rgba(255, 201, 40, .17);
+      }
+    }
+
+    .profile-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--black);
+      display: block;
+    }
+
+    .brand-name {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(48px, 12vw, 66px);
+      line-height: .88;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .brand-name span {
+      color: var(--yellow);
+    }
+
+    .brand-subtitle {
+      margin-top: 12px;
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .separator {
+      width: 55px;
+      height: 3px;
+      background: var(--yellow);
+      border-radius: 10px;
+      margin: 24px auto 25px;
+      position: relative;
+    }
+
+    .separator::after {
+      content: "";
+      position: absolute;
+      inset: -3px 0;
+      background: var(--yellow);
+      filter: blur(7px);
+      opacity: .35;
+    }
+
+    /* TÍTULOS */
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--yellow);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section-title i {
+      filter: drop-shadow(0 0 7px rgba(255, 201, 40, .35));
+    }
+
+    .section-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(to right, rgba(255,201,40,.5), transparent);
+    }
+
+    /* BOTÕES */
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-button {
+      min-height: 76px;
+      padding: 13px 17px;
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      text-decoration: none;
+      color: var(--white);
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 15px;
+      transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+      position: relative;
+      overflow: hidden;
+      animation: buttonEnter .6s ease both;
+    }
+
+    @keyframes buttonEnter {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .link-button:nth-child(1) {
+      animation-delay: .15s;
+    }
+
+    .link-button:nth-child(2) {
+      animation-delay: .25s;
+    }
+
+    .link-button:nth-child(3) {
+      animation-delay: .35s;
+    }
+
+    .link-button:nth-child(4) {
+      animation-delay: .45s;
+    }
+
+    .link-button:nth-child(5) {
+      animation-delay: .55s;
+    }
+
+    .link-button:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,201,40,.6);
+      background: rgba(255,201,40,.07);
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+
+    .link-button:active {
+      transform: scale(.985);
+    }
+
+    .link-button:focus-visible,
+    .social-link:focus-visible,
+    .close-video:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 4px;
+    }
+
+    .link-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(255,201,40,.12);
+      color: var(--yellow);
+      font-size: 20px;
+      transition: transform .3s ease;
+    }
+
+    .link-button:hover .link-icon {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .link-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      flex: 1;
+    }
+
+    .link-text strong {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .link-text small {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .link-arrow {
+      color: #777;
+      font-size: 14px;
+      transition: transform .25s ease;
+    }
+
+    .link-button:hover .link-arrow {
+      transform: translate(3px, -2px);
+    }
+
+    /* BOTÃO PRINCIPAL */
+
+    .link-button.primary {
+      min-height: 88px;
+      padding: 15px 18px;
+      background: linear-gradient(110deg, #ffda63, #ffc21b);
+      border: none;
+      color: #15100a;
+      box-shadow: 0 8px 28px rgba(255, 201, 40, .16);
+    }
+
+    .link-button.primary::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.35),
+        transparent
+      );
+      transform: skewX(-20deg);
+      animation: buttonShine 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes buttonShine {
+      0%, 65% {
+        left: -120%;
+      }
+
+      85%, 100% {
+        left: 150%;
+      }
+    }
+
+    .link-button.primary:hover {
+      background: linear-gradient(110deg, #ffe28a, #ffd044);
+      box-shadow: 0 10px 32px rgba(255, 201, 40, .25);
+      border-color: transparent;
+    }
+
+    .link-button.primary .link-icon {
+      width: 54px;
+      height: 54px;
+      background: rgba(0,0,0,.10);
+      color: #17120a;
+      font-size: 24px;
+    }
+
+    .link-button.primary .link-text strong {
+      font-size: 17px;
+    }
+
+    .link-button.primary .link-text small {
+      color: rgba(0,0,0,.68);
+      font-size: 12px;
+    }
+
+    .link-button.primary .link-arrow {
+      color: #29200d;
+    }
+
+    /* BOTÃO CONHEÇA NOSSO ESPAÇO EM DESTAQUE */
+
+    .link-button.space-button {
+      border: 1px solid rgba(255,201,40,.55);
+      background: linear-gradient(
+        110deg,
+        rgba(255,201,40,.13),
+        rgba(255,255,255,.045)
+      );
+      box-shadow:
+        0 0 18px rgba(255,201,40,.07),
+        inset 0 0 18px rgba(255,201,40,.025);
+    }
+
+    .link-button.space-button .link-icon {
+      background: rgba(255,201,40,.2);
+      color: var(--yellow-light);
+      box-shadow: 0 0 15px rgba(255,201,40,.12);
+    }
+
+    .link-button.space-button .link-text strong {
+      color: var(--yellow-light);
+    }
+
+    .link-button.space-button .link-text small {
+      color: #c5b98f;
+    }
+
+    .link-button.space-button .link-arrow {
+      color: var(--yellow);
+    }
+
+    .link-button.space-button:hover {
+      border-color: var(--yellow);
+      background: rgba(255,201,40,.14);
+      box-shadow:
+        0 0 25px rgba(255,201,40,.14),
+        inset 0 0 20px rgba(255,201,40,.04);
+    }
+
+    /* INFORMAÇÕES */
+
+    .info-section {
+      margin-top: 30px;
+    }
+
+    .address {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 15px 16px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 13px;
+      color: #bdbdbd;
+      font-size: 13px;
+      line-height: 1.7;
+      transition: border-color .25s ease, background .25s ease;
+    }
+
+    .address:hover {
+      border-color: rgba(255,201,40,.3);
+      background: rgba(255,255,255,.06);
+    }
+
+    .address i {
+      color: var(--yellow);
+      font-size: 17px;
+      margin-top: 3px;
+    }
+
+    .address strong {
+      color: var(--white);
+    }
+
+    /* REDES SOCIAIS */
+
+    .social-title {
+      margin: 27px 0 13px;
+      text-align: center;
+      color: #999;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 13px;
+    }
+
+    .social-link {
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      color: var(--yellow);
+      background: rgba(255,255,255,.04);
+      font-size: 18px;
+      text-decoration: none;
+      transition: .25s ease;
+    }
+
+    .social-link:hover {
+      color: #111;
+      background: var(--yellow);
+      border-color: var(--yellow);
+      transform: translateY(-4px);
+      box-shadow: 0 5px 18px rgba(255,201,40,.2);
+    }
+
+    /* FRASE FINAL */
+
+    .closing-message {
+      margin-top: 35px;
+      text-align: center;
+      color: #eee;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: .5px;
+    }
+
+    .closing-message span {
+      color: var(--yellow);
+      font-size: 37px;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(255,201,40,.15);
+    }
+
+    /* RODAPÉ */
+
+    footer {
+      margin-top: 35px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.09);
+      text-align: center;
+      color: #777;
+      font-size: 11px;
+    }
+
+    footer a {
+      color: var(--yellow);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color .2s ease;
+    }
+
+    footer a:hover {
+      color: var(--yellow-light);
+      text-decoration: underline;
+    }
+
+    /* MODAL DO VÍDEO */
+
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0,0,0,.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .video-modal.active {
+      display: flex;
+      animation: modalFade .25s ease both;
+    }
+
+    @keyframes modalFade {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 850px;
+      background: #000;
+      border: 1px solid rgba(255,201,40,.35);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(255,201,40,.12);
+      animation: videoEnter .35s ease both;
+    }
+
+    @keyframes videoEnter {
+      from {
+        opacity: 0;
+        transform: scale(.94) translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .video-container video {
+      display: block;
+      width: 100%;
+      max-height: 80vh;
+      background: #000;
+    }
+
+    .close-video {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: #111;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .close-video:hover {
+      transform: rotate(90deg);
+      background: var(--yellow-light);
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 35px 20px 25px;
+      }
+
+      .profile-image-wrapper {
+        width: 120px;
+        height: 120px;
+      }
+
+      .brand-name {
+        font-size: 55px;
+      }
+
+      .vertical-text {
+        font-size: 85px;
+      }
+
+      .vertical-text.left {
+        left: -43px;
+      }
+
+      .vertical-text.right {
+        right: -43px;
+      }
+    }
+
+    /* REDUÇÃO DE MOVIMENTO */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- DECORAÇÕES -->
+
+  <div class="decoration one"></div>
+  <div class="decoration two"></div>
+
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <div class="vertical-text left">CLASSIC</div>
+  <div class="vertical-text right">BURGER</div>
+
+  <main class="container">
+
+    <!-- PERFIL -->
+
+    <section class="profile">
+
+      <div class="profile-image-wrapper">
+        <img
+          src="./assents/Perfil.png"
+          alt="Classic Burger"
+          class="profile-image"
+        >
+      </div>
+
+      <h1 class="brand-name">
+        CLASSIC <span>BURGER</span>
+      </h1>
+
+      <p class="brand-subtitle">
+        Hamburgueria & Pizzaria
+      </p>
+
+      <div class="separator"></div>
+
+    </section>
+
+    <!-- LINKS -->
+
+    <section>
+
+      <h2 class="section-title">
+        <i class="fa-solid fa-bolt"></i>
+        FAÇA SEU PEDIDO!
+      </h2>
+
+      <div class="links">
+
+        <!-- CARDÁPIO / PEDIDOS -->
+
+        <a
+          href="https://pedido.takeat.app/classicburger?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAadvFoe_bVNVcfX4E0K-x3-U83QXsyqwp7tNlTWu3QiMlrFNuWLTfkVEPqOCnQ_aem_dKwD8EpYHGTr4NpRyESpNg"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-button primary"
+        >
+          <span class="link-icon">
+            <i class="fa-solid fa-burger"></i>
+          </span>
+
+          <span class="link-text">
+            <strong>Faça seu pedido</strong>
+            <small>Escolha seus favoritos e peça agora</small>
+          </span>
+
+          <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
+        </a>
+
+        <!-- WHATSAPP -->
+
+        <a
+          href="https://wa.me/5588994530906"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-button"
+        >
+          <span class="link-icon">
+            <i class="fa-brands fa-whatsapp"></i>
+          </span>
+
+          <span class="link-text">
+            <strong>WhatsApp</strong>
+            <small>Entre em contato conosco</small>
+          </span>
+
+          <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
+        </a>
+
+        <!-- LOCALIZAÇÃO -->
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Av.%20S%C3%A3o%20Vicente%20de%20Paulo%2C%20314%2C%20Centro%2C%20Ararend%C3%A1%2C%20CE"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-button"
+        >
+          <span class="link-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </span>
+
+          <span class="link-text">
+            <strong>Nossa localização</strong>
+            <small>Encontre nosso estabelecimento</small>
+          </span>
+
+          <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
+        </a>
+
+        <!-- INSTAGRAM -->
+
+        <a
+          href="https://www.instagram.com/classicburgerr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-button"
+        >
+          <span class="link-icon">
+            <i class="fa-brands fa-instagram"></i>
+          </span>
+
+          <span class="link-text">
+            <strong>Instagram</strong>
+            <small>Acompanhe nossas novidades</small>
+          </span>
+
+          <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
+        </a>
+
+        <!-- CONHEÇA O ESPAÇO -->
+
+        <a
+          href="#"
+          class="link-button space-button"
+          id="openVideo"
+          aria-label="Conheça nosso espaço em vídeo"
+        >
+          <span class="link-icon">
+            <i class="fa-solid fa-store"></i>
+          </span>
+
+          <span class="link-text">
+            <strong>Conheça nosso espaço</strong>
+            <small>Veja um pouco do nosso ambiente</small>
+          </span>
+
+          <i class="fa-solid fa-play link-arrow"></i>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- INFORMAÇÕES -->
+
+    <section class="info-section">
+
+      <h2 class="section-title">
+        <i class="fa-solid fa-circle-info"></i>
+        Informações
+      </h2>
+
+      <!-- ENDEREÇO -->
+
+      <div class="address">
+        <i class="fa-solid fa-location-dot"></i>
+
+        <span>
+          <strong>Endereço</strong><br>
+          Av. São Vicente de Paulo, 314 — Centro,
+          Ararendá, Ceará
+        </span>
+      </div>
+
+      <!-- HORÁRIO DE FUNCIONAMENTO -->
+
+      <div class="address" style="margin-top: 10px;">
+        <i class="fa-regular fa-clock"></i>
+
+        <span>
+          <strong>Horário de funcionamento</strong><br>
+          Todos os dias — 18h às 00h
+        </span>
+      </div>
+
+      <!-- REDES SOCIAIS -->
+
+      <p class="social-title">
+        Acompanhe também
+      </p>
+
+      <div class="social-links">
+
+        <a
+          href="https://www.instagram.com/classicburgerr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="Instagram"
+        >
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a
+          href="https://wa.me/5588994530906"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="WhatsApp"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Av.%20S%C3%A3o%20Vicente%20de%20Paulo%2C%20314%2C%20Centro%2C%20Ararend%C3%A1%2C%20CE"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="Localização"
+        >
+          <i class="fa-solid fa-location-dot"></i>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- FRASE FINAL -->
+
+    <div class="closing-message">
+      Bateu a fome?<br>
+      <span>Vem pro Classic!</span>
+    </div>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+      Cartão digital desenvolvido por
+      <a
+        href="https://www.instagram.com/gustavot_orres/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Gustavo
+      </a>
+
+      <br><br>
+
+      © <span id="year"></span> Classic Burger. Todos os direitos reservados.
+    </footer>
+
+  </main>
+
+  <!-- MODAL DO VÍDEO -->
+
+  <div
+    class="video-modal"
+    id="videoModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Conheça nosso espaço"
+  >
+
+    <div class="video-container">
+
+      <button
+        class="close-video"
+        id="closeVideo"
+        aria-label="Fechar vídeo"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <video
+        id="spaceVideo"
+        controls
+        playsinline
+        preload="metadata"
+      >
+        <source src="./assents/Conheça.mp4" type="video/mp4">
+        Seu navegador não suporta vídeos.
+      </video>
+
+    </div>
+
+  </div>
+
+  <script>
+    // ANO AUTOMÁTICO
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+
+    // MODAL DO VÍDEO
+
+    const videoModal = document.getElementById("videoModal");
+    const openVideo = document.getElementById("openVideo");
+    const closeVideo = document.getElementById("closeVideo");
+    const spaceVideo = document.getElementById("spaceVideo");
+
+
+    function showVideo(event) {
+      if (event) event.preventDefault();
+
+      videoModal.classList.add("active");
+      document.body.style.overflow = "hidden";
+
+      spaceVideo.currentTime = 0;
+
+      spaceVideo.play().catch(() => {
+        // O vídeo permanece disponível para reprodução manual.
+      });
+    }
+
+
+    function hideVideo() {
+      videoModal.classList.remove("active");
+      document.body.style.overflow = "";
+
+      spaceVideo.pause();
+      spaceVideo.currentTime = 0;
+
+      openVideo.focus();
+    }
+
+
+    openVideo.addEventListener("click", showVideo);
+
+    closeVideo.addEventListener("click", hideVideo);
+
+
+    // FECHAR CLICANDO FORA DO VÍDEO
+
+    videoModal.addEventListener("click", function(event) {
+      if (event.target === videoModal) {
+        hideVideo();
+      }
+    });
+
+
+    // FECHAR COM ESC
+
+    document.addEventListener("keydown", function(event) {
+      if (
+        event.key === "Escape" &&
+        videoModal.classList.contains("active")
+      ) {
+        hideVideo();
+      }
+    });
+
+  </script>
+
+</body>
+</html>
